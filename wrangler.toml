@@ -1,0 +1,19 @@
+name = "zhenren-fighter"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# 游戏页面（public/index.html，约 7.2MB，图片语音全内嵌）
+# Workers 静态资源单文件上限 25MiB，够用；静态请求免费不限量。
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/ws"]
+
+# 房间中继：一个房间一个 Durable Object（免费版用 SQLite 后端）
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

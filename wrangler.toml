@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 # 游戏页面（public/index.html，约 7.2MB，图片语音全内嵌）
 # Workers 静态资源单文件上限 25MiB，够用；静态请求免费不限量。
 [assets]
-directory = "."，Commit
+directory = "."
 binding = "ASSETS"
 run_worker_first = ["/ws"]
 
